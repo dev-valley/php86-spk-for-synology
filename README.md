@@ -1,10 +1,10 @@
 # PHP 8.6 for Synology DSM 7 (Web Station backend)
 
-Unofficial package of **PHP 8.6.0** for Synology NAS running **DSM 7.1 or newer**. After you install it,
+Unofficial package of **PHP 8.6.1** for Synology NAS running **DSM 7.1 or newer**. After you install it,
 **PHP 8.6** appears in Web Station next to Synology's own PHP versions, and you can switch the
 extensions on and off per profile, the same way as with Synology's PHP.
 
-Current release: **8.6.0-1** · Author: [dev-valley](https://github.com/dev-valley/)
+Current release: **8.6.1-1** · Author: [dev-valley](https://github.com/dev-valley/)
 
 **Download:** [github.com/dev-valley/php86-spk-for-synology/releases/latest](https://github.com/dev-valley/php86-spk-for-synology/releases/latest)
 (all versions: [Releases](https://github.com/dev-valley/php86-spk-for-synology/releases))
@@ -25,9 +25,9 @@ Package Center refuses a package built for the wrong architecture. Download the 
 
 | File | CPU | Platforms | Example models |
 |---|---|---|---|
-| `php86_x64-7.1_8.6.0-1.spk` | Intel / AMD 64-bit | apollolake, avoton, braswell, broadwell(nk/nkv2/ntbap), bromolow, cedarview, denverton, epyc7002/7003(ntb), geminilake(nk), grantley, icelaked, kvmx64, purley, r1000(nk), v1000(nk) | DS918+, DS920+, DS720+, DS923+, DS1517+, DS1621+, DS1821+, DS224+, DS423+, RS-series, Virtual DSM |
-| `php86_aarch64-7.1_8.6.0-1.spk` | ARMv8 64-bit | rtd1296, rtd1619b, armada37xx | DS118, DS218, DS418, DS124, DS223, DS223j, DS423, DS120j, DS220j, DS420j |
-| `php86_armv7-7.1_8.6.0-1.spk` | ARMv7 32-bit | alpine, alpine4k, armada370, armada375, armada38x, armadaxp, monaco | DS216j, DS218j, DS418j, DS416, DS216play, DS215j |
+| `php86_x64-7.1_8.6.1-1.spk` | Intel / AMD 64-bit | apollolake, avoton, braswell, broadwell(nk/nkv2/ntbap), bromolow, cedarview, denverton, epyc7002/7003(ntb), geminilake(nk), grantley, icelaked, kvmx64, purley, r1000(nk), v1000(nk) | DS918+, DS920+, DS720+, DS923+, DS1517+, DS1621+, DS1821+, DS224+, DS423+, RS-series, Virtual DSM |
+| `php86_aarch64-7.1_8.6.1-1.spk` | ARMv8 64-bit | rtd1296, rtd1619b, armada37xx | DS118, DS218, DS418, DS124, DS223, DS223j, DS423, DS120j, DS220j, DS420j |
+| `php86_armv7-7.1_8.6.1-1.spk` | ARMv7 32-bit | alpine, alpine4k, armada370, armada375, armada38x, armadaxp, monaco | DS216j, DS218j, DS418j, DS416, DS216play, DS215j |
 
 Model names are examples only. The platform name is what decides.
 
@@ -38,9 +38,9 @@ consider them beta.
 
 SHA-256 (also attached to each release as `SHA256SUMS-<version>.txt`):
 ```
-76199c88652a9d26107999d2e5602122e3694981ff9f6b014d1e24caa08a18fb  php86_x64-7.1_8.6.0-1.spk
-c0b9d1be8e281fe4e9eb7c514296627c8978487c26270f72cd638d1350bf5dd1  php86_aarch64-7.1_8.6.0-1.spk
-56a061ddb7dfe336f42a9c74be27cff1a0d26838898ca2d762e747c356a556c8  php86_armv7-7.1_8.6.0-1.spk
+e6b5c396a3d102bce03d61d2e7bd7ecebe481d28683c6e6c978d49a838eb4113  php86_x64-7.1_8.6.1-1.spk
+dc0fc0e10aed4aa053c6810b457c5a9dfe926c0d4b3096717366cdec931132a9  php86_aarch64-7.1_8.6.1-1.spk
+24d0740195ce5095c8f2fe6746384362a2da36471e9e3fc7156ee9237b3bde66  php86_armv7-7.1_8.6.1-1.spk
 ```
 
 ## Installation
@@ -182,12 +182,17 @@ Not included: readline (interactive shell only), xdebug (debugger, not meant for
   `php-fpm.ini`, `default_settings.json`, `extension_list.json`), modeled on Synology's PHP 8.4
   package. `opcache.jit` is disabled by default, as in Synology's packages.
 
-**Performance:** in container benchmarks (function calls, arrays, strings, regex, JSON), PHP 8.6.0 is
-as fast as PHP 8.5.13 on all three architectures. On real hardware, php85 runs as fast as Synology's
+**Performance:** in container benchmarks (function calls, arrays, strings, regex, JSON), PHP 8.6 is
+as fast as PHP 8.5 on all three architectures. On real hardware, php85 runs as fast as Synology's
 PHP 8.4.
 
 ## Changelog
 
+- **8.6.1-1:** PHP 8.6.1, a security release fixing 15 CVEs (among them a MySQL string escaping bypass with the gb18030 charset (SQL injection), a shell escaping bypass
+  with legacy charsets (command injection), mysqlnd over-reads, OPcache and JIT crashes, and SOAP WSDL crashes).
+  See the official [PHP 8.6.1 changelog](https://www.php.net/ChangeLog-8.php#8.6.1). Extensions,
+  bundled libraries, PECL fixes, Web Station integration and the supervised PHP-FPM are unchanged
+  from 8.6.0-1.
 - **8.6.0-1:** first release, PHP 8.6.0. Same extensions, bundled libraries, Web Station integration
   and supervised PHP-FPM as [php85](https://github.com/dev-valley/php85-spk) 8.5.13-1, installable
   alongside it (backend id 15, FPM port 9086). PHP 8.6's secure session defaults are kept in Web
